@@ -1,1 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Shop quality products online with fast local delivery." />
+  <title>My Online Shop | Quality Goods & Fast Delivery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    Free delivery on orders over $50! Fast shipping across Kyrgyzstan.
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">MyShop</a>
+      
+      <nav class="nav-links">
+        <a href="#products-section">Shop</a>
+        <a href="#about-section">About Us</a>
+        <a href="#contact-section">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="cart-btn" class="cart-toggle-btn" aria-label="Open shopping cart">
+          🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2>New Season Arrivals</h2>
+      <p>Discover curated everyday essentials at honest prices. Order online in seconds.</p>
+      <a href="#products-section" class="btn-primary">Browse Catalog</a>
+    </div>
+  </section>
+
+  <!-- Main Shop Section -->
+  <main id="products-section" class="container">
+    
+    <!-- Search & Category Filter Controls -->
+    <div class="shop-controls">
+      <div class="search-box">
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search products..." 
+          aria-label="Search products"
+        />
+      </div>
+
+      <div class="category-filters" id="category-filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="clothing">Clothing</button>
+        <button class="filter-btn" data-category="electronics">Electronics</button>
+        <button class="filter-btn" data-category="accessories">Accessories</button>
+      </div>
+
+      <div class="sort-box">
+        <select id="sort-select" aria-label="Sort products">
+          <option value="default">Sort by: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid (Populated by script.js) -->
+    <div id="product-list" class="grid"></div>
+    <p id="no-results" class="hidden">No products matched your search.</p>
+  </main>
+
+  <!-- About & Store Guarantees -->
+  <section id="about-section" class="features-section">
+    <div class="container features-grid">
+      <div class="feature-item">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Same-day courier delivery in Bishkek & Cholpon-Ata, 1–3 days nationwide.</p>
+      </div>
+      <div class="feature-item">
+        <h3>✅ Quality Checked</h3>
+        <p>Every item is inspected before dispatch to guarantee top condition.</p>
+      </div>
+      <div class="feature-item">
+        <h3>💬 Easy Support</h3>
+        <p>Direct ordering and instant customer support via WhatsApp or Telegram.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Quick-View Modal -->
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="close-modal" class="close-btn" aria-label="Close modal">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Shopping Cart Drawer -->
+  <div id="cart-overlay" class="overlay hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button id="close-cart" class="close-btn" aria-label="Close cart">✕</button>
+    </div>
+
+    <!-- Cart Items List -->
+    <ul id="cart-items" class="cart-items"></ul>
+
+    <!-- Customer Delivery Details & Checkout -->
+    <div class="cart-footer">
+      <div class="customer-details">
+        <input type="text" id="customer-name" placeholder="Your Name *" required />
+        <input type="tel" id="customer-phone" placeholder="Phone Number *" required />
+        <input type="text" id="customer-address" placeholder="Delivery Address / City *" required />
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span>$<span id="cart-subtotal">0.00</span></span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery:</span>
+          <span id="cart-shipping">$0.00</span>
+        </div>
+        <div class="summary-row total-row">
+          <strong>Total:</strong>
+          <strong>$<span id="cart-total">0.00</span></strong>
+        </div>
+      </div>
+
+      <button id="checkout-btn" class="btn-whatsapp">Complete Order via WhatsApp</button>
+      <button id="clear-cart-btn" class="btn-secondary">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer id="contact-section" class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>MyShop</h4>
+        <p>Your trusted online store for everyday essentials.</p>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#about-section">Shipping & Delivery</a></li>
+          <li><a href="#about-section">Returns & Exchanges</a></li>
+          <li><a href="#products-section">Catalog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p>Phone: +996 700 000 000</p>
+        <p>Location: Cholpon-Ata / Bishkek, Kyrgyzstan</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 MyShop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
