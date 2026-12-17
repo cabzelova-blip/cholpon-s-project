@@ -30,7 +30,7 @@ The user opens the shop page. The page sends a request to the backend. The backe
 
 ## 2. Database
 
-![ÉLÉGANCE Database Diagram](database(1).png)
+![ÉLÉGANCE Database Diagram](database.png)
 
 ### What does each table store?
 
