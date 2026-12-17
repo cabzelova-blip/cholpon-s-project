@@ -1,0 +1,21 @@
+Table products {
+  id integer [primary key]
+  name text
+  price integer
+  category text
+  stock_quantity integer
+}
+
+Table users {
+  id integer [primary key]
+  full_name text
+  email text
+}
+
+Table orders {
+  id integer [primary key]
+  user_id integer [ref: > users.id]
+  product_id integer [ref: > products.id]
+  quantity integer
+  order_date date
+}
