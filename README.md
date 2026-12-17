@@ -1,6 +1,6 @@
 # My Shop: ÉLÉGANCE
 
-Student: [your code]
+Student: Cholpon Abzelova
 
 My shop sells: lifestyle products, technology, and accessories.
 
