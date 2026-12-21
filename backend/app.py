@@ -93,7 +93,7 @@ def db_dep():
 def password_hash(password):
     salt=secrets.token_bytes(16)
     digest=hashlib.pbkdf2_hmac("sha256",password.encode(),salt,ITERATIONS)
-    return f"pbkdf2_sha256\${ITERATIONS}\${salt.hex()}\${digest.hex()}"
+    return "pbkdf2_sha256$%s$%s$%s" % (ITERATIONS, salt.hex(), digest.hex())
 def password_ok(password,encoded):
     try:
         scheme,rounds,salt,digest=encoded.split("$")
@@ -218,7 +218,7 @@ def checkout(data:Checkout,u:User=Depends(signed_in),db:Session=Depends(db_dep))
 @app.get("/api/orders")
 def orders(u:User=Depends(signed_in),db:Session=Depends(db_dep)):
     rows=db.scalars(select(Order).where(Order.user_id==u.id).order_by(Order.order_date.desc())).all()
-    return [{"id:o.id,"status":o.status,"total":float(o.total),"order_date":o.order_date.isoformat(),"items":[{"product_name":i.product_name,"quantity":i.quantity,"unit_price":float(i.unit_price)} for i in o.items]} for o in rows]
+    return [{"id":o.id,"status":o.status,"total":float(o.total),"order_date":o.order_date.isoformat(),"items":[{"product_name":i.product_name,"quantity":i.quantity,"unit_price":float(i.unit_price)} for i in o.items]} for o in rows]
 @app.get("/api/admin/summary")
 def summary(_:User=Depends(admin),db:Session=Depends(db_dep)):
     rev=sum((Decimal(x[0]) for x in db.query(Order.total).filter(Order.status!="cancelled").all()),Decimal("0"))
@@ -226,7 +226,7 @@ def summary(_:User=Depends(admin),db:Session=Depends(db_dep)):
 @app.get("/api/admin/orders")
 def admin_orders(_:User=Depends(admin),db:Session=Depends(db_dep)):
     rows=db.scalars(select(Order).order_by(Order.order_date.desc())).all()
-    return [{"id:o.id,"customer":o.user.full_name,"email":o.user.email,"status":o.status,"total":float(o.total),"order_date":o.order_date.isoformat()} for o in rows]
+    return [{"id":o.id,"customer":o.user.full_name,"email":o.user.email,"status":o.status,"total":float(o.total),"order_date":o.order_date.isoformat()} for o in rows]
 @app.patch("/api/admin/orders/{oid}")
 def set_status(oid:int,data:Status,_:User=Depends(admin),db:Session=Depends(db_dep)):
     if data.status not in {"pending","processing","shipped","completed","cancelled"}: raise HTTPException(400,"Invalid status.")
