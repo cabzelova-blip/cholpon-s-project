@@ -1,21 +1,44 @@
 Table products {
-  id integer [primary key]
-  name text
-  price integer
-  category text
-  stock_quantity integer
+ id integer [primary key]
+ name varchar(180)
+ price decimal(10,2)
+ category varchar(60)
+ stock_quantity integer
+ image text
+ description varchar(255)
+ tag varchar(40)
 }
-
 Table users {
-  id integer [primary key]
-  full_name text
-  email text
+ id integer [primary key]
+ full_name varchar(120)
+ email varchar(255) [unique]
+ password_hash varchar(255)
+ is_admin boolean
 }
-
+Table sessions {
+ id integer [primary key]
+ token_hash varchar(64) [unique]
+ user_id integer [ref: > users.id]
+ expires_at datetime
+}
+Table wishlist_items {
+ id integer [primary key]
+ user_id integer [ref: > users.id]
+ product_id integer [ref: > products.id]
+}
 Table orders {
-  id integer [primary key]
-  user_id integer [ref: > users.id]
-  product_id integer [ref: > products.id]
-  quantity integer
-  order_date date
+ id integer [primary key]
+ user_id integer [ref: > users.id]
+ status varchar(30)
+ total decimal(10,2)
+ shipping_address text
+ order_date datetime
+}
+Table order_items {
+ id integer [primary key]
+ order_id integer [ref: > orders.id]
+ product_id integer [ref: > products.id]
+ product_name varchar(180)
+ unit_price decimal(10,2)
+ quantity integer
 }
