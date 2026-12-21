@@ -129,3 +129,4 @@ document.getElementById("newsletter-form").addEventListener("submit", event => {
 
 renderProducts();
 renderCart();
+window.getCartSnapshot = () => cart.map(item => ({ product_id: item.id, quantity: item.quantity }));
